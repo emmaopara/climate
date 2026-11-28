@@ -166,10 +166,28 @@ func generateFavicons(src image.Image, projectName, ProjectShName string) error 
 	return nil
 }
 
+func setupUsage() {
+	flag.Usage = func() {
+		out := flag.CommandLine.Output()
+		fmt.Fprintln(out, "CLIMATE - Developer CLI for local web build assets")
+		fmt.Fprintln(out)
+		fmt.Fprintln(out, "Usage:")
+		fmt.Fprintln(out, "  climate [flags]")
+		fmt.Fprintln(out)
+		fmt.Fprintln(out, "Flags:")
+		flag.PrintDefaults()
+		fmt.Fprintln(out)
+		fmt.Fprintln(out, "Examples:")
+		fmt.Fprintln(out, "  climate -favicon")
+		fmt.Fprintln(out, "  climate -h")
+	}
+}
+
 func main() {
 
 	// imagePath variable holds the flag string
-	favicon := flag.Bool("favicon", false, "Generate favicons of different sizes for you website")
+	favicon := flag.Bool("favicon", false, "Generate favicons of different sizes for you website with a site.webmanifest file")
+	setupUsage()
 	flag.Parse()
 
 	switch {
