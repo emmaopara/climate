@@ -207,10 +207,13 @@ func main() {
 			os.Exit(1)
 		}
 
+		// stripping "" if found
+		cleanInput := stripInput(input)
+
 		// ext slice holds the valid image file extensions. ".bmp", ".webp" formats will be added in a later time
 		ext := []string{".jpg", ".jpeg", ".png", ".gif"}
 
-		lowerPath := strings.ToLower(filepath.Ext(input))
+		lowerPath := strings.ToLower(filepath.Ext(cleanInput))
 
 		// instantiante isValidExt to chceck if it's true
 		isValidExt := false
@@ -228,7 +231,7 @@ func main() {
 		}
 
 		// we need to decode the image file with os package
-		file, err := os.Open(input)
+		file, err := os.Open(cleanInput)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Error opening file: %v\n", err)
 			os.Exit(1)
@@ -265,8 +268,12 @@ func main() {
 
 	}
 
-	// if err := generateFavicons(m, "favicon_output"); err != nil {
-	// 	log.Fatal(err)
-	// }
+}
+
+// stripInput srips any leading spaces, and characters
+func stripInput(s string) string {
+	s = strings.Trim(strings.TrimSpace(s), "\"'")
+	return s
 
 }
+
